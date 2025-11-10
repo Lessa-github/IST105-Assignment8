@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Lease Viewer</title></head>
+<body>
+    <h1>DHCP Lease Viewer</h1>
+    <a href="{% url 'index' %}">Back to Assignment Page</a>
+    <hr>
+    <table border="1" style="width: 100%;">
+        <thead>
+            <tr>
+                <th>MAC Address</th>
+                <th>Assigned IP</th>
+                <th>DHCP Version</th>
+                <th>Lease Time (s)</th>
+                <th>Last Updated</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for lease in leases %}
+            <tr>
+                <td>{{ lease.mac_address }}</td>
+                <td>{{ lease.assigned_ip }}</td>
+                <td>{{ lease.dhcp_version }}</td>
+                <td>{{ lease.lease_time }}</td>
+                <td>{{ lease.created_at }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No leases found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

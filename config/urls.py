@@ -16,7 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from network import views # 1. Import our views from the 'network' app
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+    # 2. Connect the root URL (/) to our 'index_view'
+    path('', views.index_view, name='index'),
+
+    # 3. Connect the '/leases/' URL to our 'lease_viewer_view'
+    path('leases/', views.lease_viewer_view, name='lease_viewer'),
 ]

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>DHCP Assignment</title></head>
+<body>
+    <h1>Assign New IP Address</h1>
+
+    {% if error %}
+        <p style="color: red;">Error: {{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <label for="mac_address">MAC Address:</label>
+        <input type="text" id="mac_address" name="mac_address" value="00:1A:2B:3C:4D:5E">
+        <br><br>
+        <label for="dhcp_version">DHCP Version:</label>
+        <select id="dhcp_version" name="dhcp_version">
+            <option value="DHCPv6">DHCPv6</option>
+            <option value="DHCPv4">DHCPv4</option>
+        </select>
+        <br><br>
+        <button type="submit">Assign IP</button>
+    </form>
+
+    <hr>
+    <a href="{% url 'lease_viewer' %}">View All Leases</a>
+</body>
+</html>
