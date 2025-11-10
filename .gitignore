@@ -1,0 +1,12 @@
+# Environment
+venv/
+
+# Local Database
+db.sqlite3
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS files (Good practice)
+.DS_Store
